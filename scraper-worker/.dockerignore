@@ -1,0 +1,13 @@
+# Keep local secrets, burner sessions and caches out of the image.
+.env
+.env.*
+!.env.example
+session-*
+accounts.db
+*.db
+credential.json
+cookies.txt
+__pycache__/
+*.pyc
+.venv/
+venv/

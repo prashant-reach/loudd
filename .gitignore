@@ -1,0 +1,40 @@
+node_modules/
+.next/
+out/
+dist/
+.env
+.env.local
+.env*.local
+supabase/.env
+.google-oauth-secrets
+.meta-secrets
+*.log
+.DS_Store
+.vscode/
+.idea/
+*.tsbuildinfo
+.drizzle/
+coverage/
+.turbo/
+generated/*
+!generated/.gitkeep
+
+# Vercel / Supabase local link state (per-developer)
+.vercel/
+supabase/.temp/
+supabase/.branches/
+
+# Python / scraper-worker
+__pycache__/
+*.pyc
+.venv/
+
+# Captured burner credentials. NEVER commit these.
+scraper-worker/session-*
+scraper-worker/accounts.db
+scraper-worker/*.db
+scraper-worker/credential.json
+**/credential.json
+scraper-worker/cookies*.txt
+scraper-worker/ig_session*
+scraper-worker/venv/

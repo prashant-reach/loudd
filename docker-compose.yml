@@ -1,0 +1,43 @@
+# Local development services.
+#
+#   docker compose up -d db          # just Postgres, then `pnpm dev`
+#   docker compose up --build        # Postgres + the app in production mode
+#
+# The app service reads your .env.local. DATABASE_URL is overridden to point at
+# the bundled Postgres.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: loudd
+      POSTGRES_PASSWORD: loudd
+      POSTGRES_DB: loudd
+    ports:
+      - "54329:5432"
+    volumes:
+      - loudd-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U loudd -d loudd"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    profiles: ["app"]
+    env_file: .env.local
+    environment:
+      DATABASE_URL: postgres://loudd:loudd@db:5432/loudd
+      # Private local instance: no Supabase login. Remove when you configure auth.
+      ALLOW_UNAUTHENTICATED: "1"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./bible:/app/bible
+      - ./generated:/app/generated
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  loudd-db:

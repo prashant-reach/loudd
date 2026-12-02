@@ -1,0 +1,28 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [
+    {
+      "path": "/api/cron/research-ingest",
+      "schedule": "0 3 * * *"
+    },
+    {
+      "path": "/api/cron/researcher",
+      "schedule": "30 4 * * *"
+    },
+    {
+      "path": "/api/cron/analyst-weekly",
+      "schedule": "0 5 * * 1"
+    }
+  ],
+  "functions": {
+    "src/app/api/generate/route.ts": { "maxDuration": 300 },
+    "src/app/api/research/route.ts": { "maxDuration": 180 },
+    "src/app/api/manager/route.ts": { "maxDuration": 120 },
+    "src/app/api/competitor-monitor/route.ts": { "maxDuration": 300 },
+    "src/app/api/cron/research-ingest/route.ts": { "maxDuration": 300 },
+    "src/app/api/cron/competitor-monitor/route.ts": { "maxDuration": 300 },
+    "src/app/api/cron/researcher/route.ts": { "maxDuration": 300 },
+    "src/app/api/cron/scheduled-publisher/route.ts": { "maxDuration": 300 },
+    "src/app/api/cron/analyst-weekly/route.ts": { "maxDuration": 300 }
+  }
+}

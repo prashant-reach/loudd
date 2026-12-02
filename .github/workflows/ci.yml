@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    name: App (typecheck, tests, build, migrations)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: loudd
+          POSTGRES_PASSWORD: loudd
+          POSTGRES_DB: loudd
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U loudd -d loudd"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgres://loudd:loudd@localhost:5432/loudd
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Linter smoke test + bible check
+        run: pnpm test
+      - name: Apply migrations to a fresh Postgres
+        run: pnpm db:migrate
+      - name: Production build
+        run: pnpm build
+
+  worker:
+    name: Scraper worker (compile + Docker build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile all modules
+        run: python -m py_compile scraper-worker/*.py scraper-worker/sources/*.py
+      - name: Docker build
+        run: docker build -t loudd-scraper-worker scraper-worker

@@ -1,0 +1,6 @@
+instaloader==4.13.1
+psycopg[binary]==3.2.9
+requests==2.32.3
+yt-dlp==2025.6.9
+twscrape==0.17.0
+rdt-cli==0.4.1

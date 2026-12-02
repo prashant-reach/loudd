@@ -1,0 +1,36 @@
+name: Bug report
+description: Something in Loudd is broken or behaves unexpectedly
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. pnpm cli:generate -- --topic "..." --host maya ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or error output
+      description: Remove any API keys or tokens before pasting.
+      render: shell
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "macOS 15, Node 22, Anthropic API, Postgres yes/no, Vercel/Docker/local"
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Agents / generation, Researcher, Web app, Bibles, Database, Scraper worker, Deployment, Docs]
